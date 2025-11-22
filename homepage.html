@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    <style>
+    *{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    body{
+        width: 100%;
+        overflow-x: hidden;
+    }
+    li{
+        list-style: none;
+        font-family: "Stack Sans Text", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 1.2em;
+    }
+    a{
+        text-decoration: none;
+        color: aliceblue;
+    }
+    .header{
+        position: sticky;
+        top: 0px;
+        z-index: 1;
+        background-color: #55cdb5;
+    }
+    .navbar{
+        background-color: #55cdb5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 3vh;
+    }
+    .navbar .container{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .menu{
+        display: flex;
+        justify-content: space-between;
+    }
+    .navbar .menu ul li a{
+        display: block;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    .navbar .menu ul{
+        display: flex;
+    }
+    .navbar .menu ul li{
+        transition: 0.7s;
+        padding-left: 10px;
+        padding-right: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+    .container{
+        width: 100%;
+        margin: 0%;
+        padding: 0%;
+    }
+    #classcontainer{
+        margin: 1vw;
+        position: absolute;
+        left: 2vw;
+        display: flex;
+    }
+    h2{
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+        color: #55cdb5;
+        font-size: 2.5em;
+    }
+    #stBtn{
+        font-family: "Stack Sans Text", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 500;
+        font-style: normal;
+        font-size: 2.5em;
+        border: none;
+        background-color: transparent;
+        color: #55cdb5;
+        padding-right: 4vw;
+    }
+    #sfBtn{
+        font-family: "Stack Sans Text", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 500;
+        font-style: normal;
+        font-size: 2.5em;
+        border: none;
+        background-color: transparent;
+        color: #55cdb5;
+        padding-right: 4vw;
+    }
+    #siBtn{
+        font-family: "Stack Sans Text", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 500;
+        font-style: normal;
+        font-size: 2.5em;
+        border: none;
+        background-color: transparent;
+        color: #55cdb5;
+        padding-right: 4vw;
+    }
+    .labelline{
+        background-color: #cef0e9;
+        width: 7vw;
+        height: 10vh;
+        position: absolute;
+        z-index: -1;
+        border-bottom: 10px solid #55cdb5;
+        transition: 400ms;
+    }
+    #sttagBtnContainer1{
+        display: flex;
+        justify-content: space-evenly;
+        margin: 10vh;
+    }
+    #sttagBtnContainer2{
+        display: flex;
+        justify-content: space-evenly;
+        margin: 10vh;
+    }
+    #sftagBtnContainer1{
+        display: flex;
+        justify-content: space-evenly;
+        margin: 10vh;
+        position: relative;
+        top: -80vh;
+    }
+    #sftagBtnContainer2{
+        display: flex;
+        justify-content: space-evenly;
+        margin: 10vh;
+        position: relative;
+        top: -80vh;
+    }
+    #sitagBtnContainer1{
+        display: flex;
+        justify-content: space-evenly;
+        margin: 10vh;
+        position: relative;
+        top: -160vh;
+    }
+    #sitagBtnContainer2{
+        display: flex;
+        justify-content: space-evenly;
+        margin: 10vh;
+        position: relative;
+        top: -160vh;
+    }
+    .tagBtn{
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 2em;
+        background-color: #39FF14;
+        color: #fff;
+        width: 15vw;
+        height: 30vh;
+        border-radius: 1.5vw;
+        text-align: center;
+    }
+    .functionBtn{
+        color: #55cdb5;
+        font-family: "Stack Sans Text", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 1.7em;
+        padding: 0.5em;
+        padding-left: 1em;
+        padding-right: 1em;
+        background-color: #fff;
+        border: 6px solid #55cdb5;
+        border-radius: 1em;
+        justify-content: center;
+        top: 55vh;
+        margin-left: 3vw;
+    }
+    #returnBtn{
+        margin-left: 2vw;
+        padding-left: 1.3em;
+        padding-right: 1.3em;
+    }
+    #retrieveScanArea{
+        width: 50vw;
+        height: 80vh;
+        border: 7px solid #55cdb5;
+        border-radius: 2vw;
+        position: absolute;
+        top: 15vh;
+        left: 24.5vw;
+        background-color: #fff;
+    }
+    #webcam-container{
+        position: relative;
+        left: 28vw;
+        top: 10vh;
+        transform: scale(1.6,1.6);
+    }
+    #label-container{
+        color: #55cdb5;
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 2.5em;
+        position: relative;
+        top: 20vh;
+        left: 15vw;
+        display: none;
+    }
+    .retrievedTag{
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 2em;
+        background-color: #FF3131;
+        color: #fff;
+        width: 15vw;
+        height: 30vh;
+        border-radius: 1.5vw;
+        text-align: center;
+    }
+    img{
+        border-radius: 2vw;
+        transform: scale(0.9,0.9);
+    }
+    p{
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+        color: #55cdb5;
+        font-size: 1.7em;
+    }
+    #textbox{
+        position: relative;
+        top: 5vh;
+    }
+    .retrieveid{
+        display: flex;
+        background-color: #fff;
+        border: 6px solid #55cdb5;
+        border-radius: 2vw;
+        width: 60vw;
+        justify-content: space-evenly;
+        height: 60vh;
+        position: absolute;
+        top: 25vh;
+        left: 20vw;
+        padding-top: 5vh;
+        padding-bottom: 5vh;
+    }
+    .enterid{
+            animation-name: enterid;
+            animation-duration: 400ms;
+            animation-iteration-count: 1;
+            animation-timing-function: ease;
+        }
+    @keyframes enterid{
+        0%{
+            transform: translate(0, 10vh);
+        }
+        100%{
+            transform: translate(0, 0);
+        }
+    }
+    #logo{
+        position: sticky;
+        width: 22vh;
+        z-index: 10;
+        transform: translate(2vw,-13vh);
+    }
+    #city1{
+        border-radius: 0;
+        width: 58vw;
+        position: absolute;
+        top: 30vh;
+        left: -2.95vw;
+    }
+    #city1_2{
+        border-radius: 0;
+        width: 58vw;
+        position: absolute;
+        top: 30vh;
+        left: 46vw;
+    }
+    #color{
+        background-color: #55cdb5;
+        width: 100vw;
+        height: 20vh;
+        position: absolute;
+        top: 95vh;
+    }
+    #city2{
+        border-radius: 0;
+        width: 35vw;
+        position: absolute;
+        top: 55vh;
+        left: -2.95vw;
+        z-index: -1;
+    }
+    #city2_2{
+        border-radius: 0;
+        width: 35vw;
+        position: absolute;
+        top: 55vh;
+        left: 65.9vw;
+        z-index: -1;
+    }
+    #city3{
+        border-radius: 0;
+        width: 40vw;
+        position: absolute;
+        top: 37vh;
+        left: -1vw;
+        z-index: -2;
+    }
+    #city3_3{
+        border-radius: 0;
+        width: 40vw;
+        position: absolute;
+        top: 39vh;
+        left: 67vw;
+        z-index: -2;
+    }
+    h1{
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+        color: #55cdb5;
+        font-size: 10em;
+        position: absolute;
+        left: 35vw;
+        top: 29vh;
+    }
+    h3{
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 650;
+        font-style: normal;
+        color: #5fd0ba;
+        font-size: 2em;
+        position: absolute;
+        left: 33vw;
+        top: 52vh;
+    }
+    #petal1{
+        width: 10vw;
+        position: absolute;
+        left: 20vw;
+        top: 32vh;
+        animation: updownpetal infinite 4s ease
+    }
+    @keyframes updownpetal{
+        0%{
+            top: 32vh;
+        }
+        50%{
+            top: 25vh;
+        }
+        100%{
+            top: 32vh;
+        }
+    }
+    #petal2{
+        width: 10vw;
+        position: absolute;
+        left: 70vw;
+        top: 25vh;
+        animation: updownpetal2 infinite 4s ease
+    }
+    @keyframes updownpetal2{
+        0%{
+            top: 25vh;
+        }
+        50%{
+            top: 32vh;
+        }
+        100%{
+            top: 25vh;
+        }
+    }
+    #cityfooter{
+        border-radius: 0;
+        width: 47vw;
+        position: absolute;
+        top: 50vh;
+        left: -3vw;
+    }
+    #cityfooter2{
+        border-radius: 0;
+        width: 47vw;
+        position: absolute;
+        top: 50vh;
+        left: 39vw;
+    }
+    #cityfooter3{
+        border-radius: 0;
+        width: 47vw;
+        position: absolute;
+        top: 50vh;
+        left: 81vw;
+    }
+    h4{
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 650;
+        font-style: normal;
+        color: #fff;
+        font-size: 2.2em;
+        position: absolute;
+        left: 32vw;
+        top: 30vh;
+    }
+    #enterArea{
+        position: relative;
+        top: 80vh;
+        width: 100vw;
+        height: 100vh;
+        background-color: #55cdb5;
+    }
+    #scanBtn{
+        color: #fff;
+        font-family: "Stack Sans Text", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 500;
+        font-style: normal;
+        font-size: 1.7em;
+        padding: 0.5em;
+        padding-left: 2em;
+        padding-right: 2em;
+        background-color: #55cdb5;
+        border: 6px solid #fff;
+        border-radius: 1em;
+        justify-content: center;
+        position: relative;
+        top: 65vh;
+        left: 39vw;
+        animation: showgreet linear;
+        animation-timeline: view();
+        animation-range: entry 0% cover 20%;
+    }
+    #whitepetal1{
+        width: 10vw;
+        position: absolute;
+        left: 14vw;
+        top: 40vh;
+    }
+    #whitepetal2{
+        width: 10vw;
+        position: absolute;
+        right: 14vw;
+        top: 40vh;
+    }
+    #bigtext{
+        animation: textappear 2s ease;
+        animation-iteration-count: 1;
+    }
+    #smalltext{
+        animation: textappear 2s ease;
+        animation-iteration-count: 1;
+    }
+    @keyframes textappear{
+        0%{
+            opacity: 0;
+            transform: translate(0,5vh);
+        }
+        100%{
+            opacity: 1;
+            transform: translate(0,0);
+        }
+    }
+    @keyframes showgreet{
+        0%{
+            opacity: 0;
+            transform: translate(0,25vh);
+        }
+        100%{
+            opacity: 1;
+            transform: translate(0,0);
+        }
+    }
+    #greettext{
+        animation: showgreet linear;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+    }
+    #whitespace{
+        width: 100vw;
+        height: 100vh;
+        background-color: #fff;
+        position: absolute;
+        top: 0;
+        z-index: 100;
+    }
+    #scantext{
+        position: absolute;
+        bottom: 20vh;
+        left: 15.5vw;
+    }
+    </style>
+</head>
+<body>
+
+    <div class="header" style="margin-top: 0;">
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                
+            </div>
+            <div class="menu">
+                <ul>
+                    <li style="margin-right: 10px;">
+                        <a id="home">Home</a>
+                    </li>
+                    <li>
+                        <a id="laptop">Scanner</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    </div>
+
+    <a href="index.html"><img id="logo" src="logo.png" alt="logo"></a>
+<div id="page">
+
+    <br><br><br>
+<div id="homecontainer">
+    <h1 id="bigtext">VYRA</h1>
+    <h3 id="smalltext">Virtual Yard Recognition Assistant</h3>
+
+    <div id="color"></div>
+    <img id="city2" src="city2.png" alt="city">
+    <img id="city2_2" src="city2_2.png" alt="city">
+    <img id="city3" src="city3.png" alt="city">
+    <img id="city3_3" src="city3_3.png" alt="city">
+
+    <img id="petal1" src="greenpetal.png" alt="petal">
+    <img id="petal2" src="greenpetal.png" alt="petal">
+
+    <img id="cityfooter" src="cityfooter.png" alt="city">
+    <img id="cityfooter2" src="cityfooter.png" alt="city">
+    <img id="cityfooter3" src="cityfooter.png" alt="city">
+
+    <div id="enterArea">
+        <h4 id="greettext">Welcome, Teacher. <br>What would you like to do today?</h4>
+
+        <button id="scanBtn">Start Scanning</button>
+
+        <img id="whitepetal1" src="whitepetal.png" alt="">
+        <img id="whitepetal2" src="whitepetal.png" alt="">
+
+    </div>
+
+
+</div>
+
+
+
+<div id="laptopcontainer">
+    <div id="functionBtnContainer">
+        <button class="functionBtn" id="retrieveBtn" onclick="init()">RETRIEVE</button>
+        <button class="functionBtn" id="returnBtn" onclick="returned()">RETURN</button>
+    </div>
+
+    <div id="classcontainer">
+        <button id="stBtn">ST</button>
+        <button id="sfBtn">SF</button>
+        <button id="siBtn">SI</button>
+        <div class="labelline" id="labelline"></div>
+    </div>
+    <br><br><br><br>
+    <div id="sttagBtnContainer1">
+        <div class="tagBtn" id="sttagBtn-01"><br><br>ST-01</div>
+        <div class="tagBtn" id="sttagBtn-02"><br><br>ST-02</div>
+        <div class="tagBtn" id="sttagBtn-03"><br><br>ST-03</div>
+        <div class="tagBtn" id="sttagBtn-04"><br><br>ST-04</div>
+    </div>
+    <div id="sttagBtnContainer2">
+        <div class="tagBtn" id="sttagBtn-05"><br><br>ST-05</div>
+        <div class="tagBtn" id="sttagBtn-06"><br><br>ST-06</div>
+        <div class="tagBtn" id="sttagBtn-07"><br><br>ST-07</div>
+        <div class="tagBtn" id="sttagBtn-08"><br><br>ST-08</div>
+    </div>
+
+
+    <div id="sftagBtnContainer1">
+        <div class="tagBtn" id="sftagBtn-01"><br><br>SF-01</div>
+        <div class="tagBtn" id="sftagBtn-02"><br><br>SF-02</div>
+        <div class="tagBtn" id="sftagBtn-03"><br><br>SF-03</div>
+        <div class="tagBtn" id="sftagBtn-04"><br><br>SF-04</div>
+    </div>
+    <div id="sftagBtnContainer2">
+        <div class="tagBtn" id="sftagBtn-05"><br><br>SF-05</div>
+        <div class="tagBtn" id="sftagBtn-06"><br><br>SF-06</div>
+        <div class="tagBtn" id="sftagBtn-07"><br><br>SF-07</div>
+        <div class="tagBtn" id="sftagBtn-08"><br><br>SF-08</div>
+    </div>
+
+
+    <div id="sitagBtnContainer1">
+        <div class="tagBtn" id="sitagBtn-01"><br><br>SI-01</div>
+        <div class="tagBtn" id="sitagBtn-02"><br><br>SI-02</div>
+        <div class="tagBtn" id="sitagBtn-03"><br><br>SI-03</div>
+        <div class="tagBtn" id="sitagBtn-04"><br><br>SI-04</div>
+    </div>
+    <div id="sitagBtnContainer2">
+        <div class="tagBtn" id="sitagBtn-05"><br><br>SI-05</div>
+        <div class="tagBtn" id="sitagBtn-06"><br><br>SI-06</div>
+        <div class="tagBtn" id="sitagBtn-07"><br><br>SI-07</div>
+        <div class="tagBtn" id="sitagBtn-08"><br><br>SI-08</div>
+    </div>
+</div>
+</div>
+
+    <div id="retrieveScanArea">
+
+        <div id="webcam-container"></div>
+        <div id="label-container"></div>
+
+        <h2 id="scantext">[SCAN HERE]</h2>
+
+    </div>
+
+
+    <div class="retrieveid" id="stid-01">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : MUHAMMAD ALI BIN ABU</p><br>
+        <p>CLASS : 4 IBNU SINA</p><br>
+        <p>TAG : ST-01</p><br>
+        <p id="status-st01">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="stid-02">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : ALICIA KHENG</p><br>
+        <p>CLASS : 4 IBNU SINA</p><br>
+        <p>TAG : ST-02</p><br>
+        <p id="status-st02">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="stid-03">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : SURI BINTI RAHMAH</p><br>
+        <p>CLASS : 4 IBNU SINA</p><br>
+        <p>TAG : ST-03</p><br>
+        <p id="status-st03">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="stid-04">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : ARYAN AHMAD BIN KIAI</p><br>
+        <p>CLASS : 4 IBNU SINA</p><br>
+        <p>TAG : ST-04</p><br>
+        <p id="status-st04">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="stid-05">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : MUHAMMAD SUMBUL</p><br>
+        <p>CLASS : 4 IBNU SINA</p><br>
+        <p>TAG : ST-05</p><br>
+        <p id="status-st05">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="stid-06">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : QURRATUL 'AIN BINTI MIRZA</p><br>
+        <p>CLASS : 4 IBNU SINA</p><br>
+        <p>TAG : ST-06</p><br>
+        <p id="status-st06">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="stid-07">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : AIRYN NAJIHAH BINTI HUDA</p><br>
+        <p>CLASS : 4 IBNU SINA</p><br>
+        <p>TAG : ST-07</p><br>
+        <p id="status-st07">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="stid-08">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : AHMAD HISYAM BIN MALIK</p><br>
+        <p>CLASS : 4 IBNU SINA</p><br>
+        <p>TAG : ST-08</p><br>
+        <p id="status-st08">STATUS : IN USE</p>
+        </div>
+    </div>
+
+
+
+    
+    <div class="retrieveid" id="sfid-01">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : MUHAMMAD HASHIM BIN ZAIM</p><br>
+        <p>CLASS : 4 IBNU KHALDUN</p><br>
+        <p>TAG : SF-01</p><br>
+        <p id="status-sf01">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="sfid-02">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : NURLITA BINTI ABDULLAH</p><br>
+        <p>CLASS : 4 IBNU KHALDUN</p><br>
+        <p>TAG : SF-02</p><br>
+        <p id="status-sf02">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="sfid-03">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : ERYNA BATRISYA BINTI ABU BAKAR</p><br>
+        <p>CLASS : 4 IBNU KHALDUN</p><br>
+        <p>TAG : SF-03</p><br>
+        <p id="status-sf03">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="sfid-04">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : RAISS BIN SUFI</p><br>
+        <p>CLASS : 4 IBNU KHALDUN</p><br>
+        <p>TAG : SF-04</p><br>
+        <p id="status-sf04">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="sfid-05">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : IEZRIQ ZAQUAN BIN MAHADI</p><br>
+        <p>CLASS : 4 IBNU KHALDUN</p><br>
+        <p>TAG : SF-05</p><br>
+        <p id="status-sf05">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="sfid-06">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : NUR QALEESYA BINTI ABDULLAH</p><br>
+        <p>CLASS : 4 IBNU KHALDUN</p><br>
+        <p>TAG : SF-06</p><br>
+        <p id="status-sf06">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="sfid-07">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : AYUNI BINTI KAMARUL</p><br>
+        <p>CLASS : 4 IBNU KHALDUN</p><br>
+        <p>TAG : SF-07</p><br>
+        <p id="status-sf07">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="sfid-08">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : NUR AINA AFRINA BINTI AFFENDI</p><br>
+        <p>CLASS : 4 IBNU KHALDUN</p><br>
+        <p>TAG : SF-08</p><br>
+        <p id="status-sf08">STATUS : IN USE</p>
+        </div>
+    </div>
+
+
+
+
+    <div class="retrieveid" id="siid-01">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : MUHAMMAD NAQIB BIN HISHAMUDDIN</p><br>
+        <p>CLASS : 4 IBNU RUSYD</p><br>
+        <p>TAG : SI-01</p><br>
+        <p id="status-si01">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="siid-02">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : MUHAMMAD HAIDAR BIN IQBAL</p><br>
+        <p>CLASS : 4 IBNU RUSYD</p><br>
+        <p>TAG : SI-02</p><br>
+        <p id="status-si02">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="siid-03">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : IRIS WARDINA BINTI YUSUF</p><br>
+        <p>CLASS : 4 IBNU RUSYD</p><br>
+        <p>TAG : SI-03</p><br>
+        <p id="status-si03">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="siid-04">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : WAIEZ BIN AZLAN</p><br>
+        <p>CLASS : 4 IBNU RUSYD</p><br>
+        <p>TAG : SI-04</p><br>
+        <p id="status-si04">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="siid-05">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : ZARA DAMIA BINTI ZAINI</p><br>
+        <p>CLASS : 4 IBNU RUSYD</p><br>
+        <p>TAG : SI-05</p><br>
+        <p id="status-si05">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="siid-06">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : KHAI BIN HAIMI</p><br>
+        <p>CLASS : 4 IBNU RUSYD</p><br>
+        <p>TAG : SI-06</p><br>
+        <p id="status-si06">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="siid-07">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : NUR AINA ASYRAN BINTI AFFENDI</p><br>
+        <p>CLASS : 4 IBNU RUSYD</p><br>
+        <p>TAG : SI-07</p><br>
+        <p id="status-si07">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div class="retrieveid" id="siid-08">
+        <img src="profile.jpg" alt="pfp">
+
+        <div id="textbox">
+        <p>NAME : ZARA SAFIYYA BINTI LUKMAN</p><br>
+        <p>CLASS : 4 IBNU RUSYD</p><br>
+        <p>TAG : SI-08</p><br>
+        <p id="status-si08">STATUS : IN USE</p>
+        </div>
+    </div>
+
+    <div id="whitespace"></div>
+
+    
+
+ 
+    
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script>
+        const whitespace = document.getElementById("whitespace");
+
+        const stid01 = document.getElementById("stid-01");
+        const stid02 = document.getElementById("stid-02");
+        const stid03 = document.getElementById("stid-03");
+        const stid04 = document.getElementById("stid-04");
+        const stid05 = document.getElementById("stid-05");
+        const stid06 = document.getElementById("stid-06");
+        const stid07 = document.getElementById("stid-07");
+        const stid08 = document.getElementById("stid-08");
+
+        const sfid01 = document.getElementById("sfid-01");
+        const sfid02 = document.getElementById("sfid-02");
+        const sfid03 = document.getElementById("sfid-03");
+        const sfid04 = document.getElementById("sfid-04");
+        const sfid05 = document.getElementById("sfid-05");
+        const sfid06 = document.getElementById("sfid-06");
+        const sfid07 = document.getElementById("sfid-07");
+        const sfid08 = document.getElementById("sfid-08");
+
+        const siid01 = document.getElementById("siid-01");
+        const siid02 = document.getElementById("siid-02");
+        const siid03 = document.getElementById("siid-03");
+        const siid04 = document.getElementById("siid-04");
+        const siid05 = document.getElementById("siid-05");
+        const siid06 = document.getElementById("siid-06");
+        const siid07 = document.getElementById("siid-07");
+        const siid08 = document.getElementById("siid-08");
+
+
+        const statusst01 = document.getElementById("status-st01");
+        const statusst02 = document.getElementById("status-st02");
+        const statusst03 = document.getElementById("status-st03");
+        const statusst04 = document.getElementById("status-st04");
+        const statusst05 = document.getElementById("status-st05");
+        const statusst06 = document.getElementById("status-st06");
+        const statusst07 = document.getElementById("status-st07");
+        const statusst08 = document.getElementById("status-st08");
+
+        const statussf01 = document.getElementById("status-sf01");
+        const statussf02 = document.getElementById("status-sf02");
+        const statussf03 = document.getElementById("status-sf03");
+        const statussf04 = document.getElementById("status-sf04");
+        const statussf05 = document.getElementById("status-sf05");
+        const statussf06 = document.getElementById("status-sf06");
+        const statussf07 = document.getElementById("status-sf07");
+        const statussf08 = document.getElementById("status-sf08");
+
+        const statussi01 = document.getElementById("status-si01");
+        const statussi02 = document.getElementById("status-si02");
+        const statussi03 = document.getElementById("status-si03");
+        const statussi04 = document.getElementById("status-si04");
+        const statussi05 = document.getElementById("status-si05");
+        const statussi06 = document.getElementById("status-si06");
+        const statussi07 = document.getElementById("status-si07");
+        const statussi08 = document.getElementById("status-si08");
+
+
+        stid01.style.visibility = "hidden";
+        stid02.style.visibility = "hidden";
+        stid03.style.visibility = "hidden";
+        stid04.style.visibility = "hidden";
+        stid05.style.visibility = "hidden";
+        stid06.style.visibility = "hidden";
+        stid07.style.visibility = "hidden";
+        stid08.style.visibility = "hidden";
+
+        sfid01.style.visibility = "hidden";
+        sfid02.style.visibility = "hidden";
+        sfid03.style.visibility = "hidden";
+        sfid04.style.visibility = "hidden";
+        sfid05.style.visibility = "hidden";
+        sfid06.style.visibility = "hidden";
+        sfid07.style.visibility = "hidden";
+        sfid08.style.visibility = "hidden";
+
+        siid01.style.visibility = "hidden";
+        siid02.style.visibility = "hidden";
+        siid03.style.visibility = "hidden";
+        siid04.style.visibility = "hidden";
+        siid05.style.visibility = "hidden";
+        siid06.style.visibility = "hidden";
+        siid07.style.visibility = "hidden";
+        siid08.style.visibility = "hidden";
+
+        whitespace.style.display = "none";
+
+
+        const stBtn = document.getElementById("stBtn");
+        const sfBtn = document.getElementById("sfBtn");
+        const siBtn = document.getElementById("siBtn");
+        const labelline = document.getElementById("labelline");
+
+        const sttagBtnContainer1 = document.getElementById("sttagBtnContainer1");
+        const sttagBtnContainer2 = document.getElementById("sttagBtnContainer2");
+
+        const sftagBtnContainer1 = document.getElementById("sftagBtnContainer1");
+        const sftagBtnContainer2 = document.getElementById("sftagBtnContainer2");
+
+        const sitagBtnContainer1 = document.getElementById("sitagBtnContainer1");
+        const sitagBtnContainer2 = document.getElementById("sitagBtnContainer2");
+
+        const home = document.getElementById("home");
+        const laptop = document.getElementById("laptop");
+        const homecontainer = document.getElementById("homecontainer");
+        const laptopcontainer = document.getElementById("laptopcontainer");
+
+        const scanBtn = document.getElementById("scanBtn");
+        
+        laptopcontainer.style.display = "none";
+        homecontainer.style.display = "display";
+
+        home.onclick = function(){
+            homecontainer.style.display = "block";
+            laptopcontainer.style.display = "none";
+            window.scrollTo(0,0);
+        }
+
+        laptop.onclick = function(){
+            homecontainer.style.display = "none";
+            laptopcontainer.style.display = "block";
+            window.scrollTo(0,0);
+        }
+
+        scanBtn.onclick = function(){
+            homecontainer.style.display = "none";
+            laptopcontainer.style.display = "block";
+            window.scrollTo(0,0);
+        }
+
+        sftagBtnContainer1.style.visibility = "hidden";
+        sftagBtnContainer2.style.visibility = "hidden";
+
+        sitagBtnContainer1.style.visibility = "hidden";
+        sitagBtnContainer2.style.visibility = "hidden";
+
+        stBtn.onclick = function(){
+
+            labelline.style.transform = "translate(0,0)";
+
+            sftagBtnContainer1.style.visibility = "hidden";
+            sftagBtnContainer2.style.visibility = "hidden";
+
+            sttagBtnContainer1.style.visibility = "visible";
+            sttagBtnContainer2.style.visibility = "visible";
+
+            sitagBtnContainer1.style.visibility = "hidden";
+            sitagBtnContainer2.style.visibility = "hidden";
+
+        }
+        sfBtn.onclick = function(){
+
+            labelline.style.transform = "translate(7.2vw,0)";
+
+            sftagBtnContainer1.style.visibility = "visible";
+            sftagBtnContainer2.style.visibility = "visible";
+
+            sttagBtnContainer1.style.visibility = "hidden";
+            sttagBtnContainer2.style.visibility = "hidden";
+
+            sitagBtnContainer1.style.visibility = "hidden";
+            sitagBtnContainer2.style.visibility = "hidden";
+
+        }
+        siBtn.onclick = function(){
+
+            labelline.style.transform = "translate(14.5vw,0)";
+
+            sftagBtnContainer1.style.visibility = "hidden";
+            sftagBtnContainer2.style.visibility = "hidden";
+
+            sttagBtnContainer1.style.visibility = "hidden";
+            sttagBtnContainer2.style.visibility = "hidden";
+
+            sitagBtnContainer1.style.visibility = "visible";
+            sitagBtnContainer2.style.visibility = "visible";
+
+        }
+
+        
+
+        const retrieveBtn = document.getElementById("retrieveBtn");
+        const returnBtn = document.getElementById("returnBtn");
+
+        const retrieveScanArea = document.getElementById("retrieveScanArea");
+        const page = document.getElementById("page");
+
+        const ST01 = document.getElementById("sttagBtn-01");
+        const ST02 = document.getElementById("sttagBtn-02");
+        const ST03 = document.getElementById("sttagBtn-03");
+        const ST04 = document.getElementById("sttagBtn-04");
+        const ST05 = document.getElementById("sttagBtn-05");
+        const ST06 = document.getElementById("sttagBtn-06");
+        const ST07 = document.getElementById("sttagBtn-07");
+        const ST08 = document.getElementById("sttagBtn-08");
+
+        const SF01 = document.getElementById("sftagBtn-01");
+        const SF02 = document.getElementById("sftagBtn-02");
+        const SF03 = document.getElementById("sftagBtn-03");
+        const SF04 = document.getElementById("sftagBtn-04");
+        const SF05 = document.getElementById("sftagBtn-05");
+        const SF06 = document.getElementById("sftagBtn-06");
+        const SF07 = document.getElementById("sftagBtn-07");
+        const SF08 = document.getElementById("sftagBtn-08");
+
+        const SI01 = document.getElementById("sitagBtn-01");
+        const SI02 = document.getElementById("sitagBtn-02");
+        const SI03 = document.getElementById("sitagBtn-03");
+        const SI04 = document.getElementById("sitagBtn-04");
+        const SI05 = document.getElementById("sitagBtn-05");
+        const SI06 = document.getElementById("sitagBtn-06");
+        const SI07 = document.getElementById("sitagBtn-07");
+        const SI08 = document.getElementById("sitagBtn-08");
+
+        retrieveScanArea.style.visibility = "hidden";
+
+        let model, webcam, labelContainer, maxPredictions;
+
+    // Load the image model and setup the webcam
+        async function init() {
+
+            page.style.opacity = 0.4;
+            retrieveScanArea.style.visibility = "visible";
+
+    // DELETE previous webcam before adding a new one
+            document.getElementById("webcam-container").innerHTML = "";
+            document.getElementById("label-container").innerHTML = "";
+
+            const modelURL = "./model.json";
+            const metadataURL = "./metadata.json";
+
+            model = await tmImage.load(modelURL, metadataURL);
+            maxPredictions = model.getTotalClasses();
+
+            const flip = true;
+            webcam = new tmImage.Webcam(200, 200, flip);
+            await webcam.setup();
+            await webcam.play();
+            window.requestAnimationFrame(loop);
+
+    // ADD new webcam
+            document.getElementById("webcam-container").appendChild(webcam.canvas);
+
+            labelContainer = document.getElementById("label-container");
+            for (let i = 0; i < maxPredictions; i++) {
+                labelContainer.appendChild(document.createElement("div"));
+            }
+        }
+
+
+        async function loop() {
+            webcam.update(); // update the webcam frame
+            await predict();
+            window.requestAnimationFrame(loop);
+        }
+
+    // run the webcam image through the image model
+        async function predict() {
+            const prediction = await model.predict(webcam.canvas);
+
+            let highestClass = null;
+            let highestProb = 0;
+
+            for (let i = 0; i < maxPredictions; i++) {
+                const prob = prediction[i].probability;
+                const name = prediction[i].className;
+
+                // update labels
+                const classPrediction = name + ": " + prob.toFixed(2);
+                labelContainer.childNodes[i].innerHTML = classPrediction;
+
+        // find highest prediction
+                if (prob > highestProb) {
+                    highestProb = prob;
+                    highestClass = name;
+                }
+            }
+
+    // ---- Action if above threshold ----
+            if (highestProb >= 0.97) {
+                console.log("Detected:", highestClass, "with", highestProb);
+                executeAction(highestClass);
+            }
+        }
+
+        try {
+    model = await tmImage.load(modelURL, metadataURL);
+} catch(err) {
+    console.error("Failed to load model:", err);
+}
+
+
+        
+
+
+        let lastDetected = null;
+
+        function executeAction(detectedClass) {
+
+            if (lastDetected === detectedClass) return; 
+                lastDetected = detectedClass;
+
+            setTimeout(() => lastDetected = null, 3000);
+   
+            if (detectedClass === "ST01") {
+                ST01.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid01.style.visibility = "visible";
+                statusst01.style.color = "#FF3131";
+
+                stid01.classList.remove("enterid");
+                void stid01.offsetWidth;        
+                stid01.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid01.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST02") {
+                ST02.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid02.style.visibility = "visible";
+                statusst02.style.color = "#FF3131";
+
+                stid02.classList.remove("enterid");
+                void stid02.offsetWidth;        
+                stid02.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid02.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST03") {
+                ST03.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid03.style.visibility = "visible";
+                statusst03.style.color = "#FF3131";
+
+                stid03.classList.remove("enterid");
+                void stid03.offsetWidth;        
+                stid03.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid03.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST04") {
+                ST04.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid04.style.visibility = "visible";
+                statusst04.style.color = "#FF3131";
+
+                stid04.classList.remove("enterid");
+                void stid04.offsetWidth;        
+                stid04.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid04.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST05") {
+                ST05.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid05.style.visibility = "visible";
+                statusst05.style.color = "#FF3131";
+
+                stid05.classList.remove("enterid");
+                void stid05.offsetWidth;        
+                stid05.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid05.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST06") {
+                ST06.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid06.style.visibility = "visible";
+                statusst06.style.color = "#FF3131";
+
+                stid06.classList.remove("enterid");
+                void stid06.offsetWidth;        
+                stid06.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid06.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST07") {
+                ST07.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid07.style.visibility = "visible";
+                statusst07.style.color = "#FF3131";
+
+                stid07.classList.remove("enterid");
+                void stid07.offsetWidth;        
+                stid07.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid07.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST08") {
+                ST08.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+
+                stid08.style.visibility = "visible";
+                statusst08.style.color = "#FF3131";
+
+                stid08.classList.remove("enterid");
+                void stid08.offsetWidth;        
+                stid08.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid08.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SF01") {
+                SF01.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                sfid01.style.visibility = "visible";
+                statussf01.style.color = "#FF3131";
+
+                sfid01.classList.remove("enterid");
+                void sfid01.offsetWidth;        
+                sfid01.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid01.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SF02") {
+                SF02.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                sfid02.style.visibility = "visible";
+                statussf02.style.color = "#FF3131";
+
+                sfid02.classList.remove("enterid");
+                void sfid02.offsetWidth;        
+                sfid02.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid02.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SF03") {
+                SF03.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                sfid03.style.visibility = "visible";
+                statussf03.style.color = "#FF3131";
+
+                sfid03.classList.remove("enterid");
+                void sfid03.offsetWidth;        
+                sfid03.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid03.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SF04") {
+                SF04.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                sfid04.style.visibility = "visible";
+                statussf04.style.color = "#FF3131";
+
+                sfid04.classList.remove("enterid");
+                void sfid04.offsetWidth;        
+                sfid04.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid04.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SF05") {
+                SF05.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                sfid05.style.visibility = "visible";
+                statussf05.style.color = "#FF3131";
+
+                sfid05.classList.remove("enterid");
+                void sfid05.offsetWidth;        
+                sfid05.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid05.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SF06") {
+                SF06.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                sfid06.style.visibility = "visible";
+                statussf06.style.color = "#FF3131";
+
+                sfid06.classList.remove("enterid");
+                void sfid06.offsetWidth;        
+                sfid06.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid06.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SF07") {
+                SF07.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                sfid07.style.visibility = "visible";
+                statussf07.style.color = "#FF3131";
+
+                sfid07.classList.remove("enterid");
+                void sfid07.offsetWidth;        
+                sfid07.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid07.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SF08") {
+                SF08.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                sfid08.style.visibility = "visible";
+                statussf08.style.color = "#FF3131";
+
+                sfid08.classList.remove("enterid");
+                void sfid08.offsetWidth;        
+                sfid08.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid08.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SI01") {
+                SI01.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                siid01.style.visibility = "visible";
+                statussi01.style.color = "#FF3131";
+
+                siid01.classList.remove("enterid");
+                void siid01.offsetWidth;        
+                siid01.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid01.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SI02") {
+                SI02.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                siid02.style.visibility = "visible";
+                statussi02.style.color = "#FF3131";
+
+                siid02.classList.remove("enterid");
+                void siid02.offsetWidth;        
+                siid02.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid02.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SI03") {
+                SI03.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                siid03.style.visibility = "visible";
+                statussi03.style.color = "#FF3131";
+
+                siid03.classList.remove("enterid");
+                void siid03.offsetWidth;        
+                siid03.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid03.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SI04") {
+                SI04.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                siid04.style.visibility = "visible";
+                statussi04.style.color = "#FF3131";
+
+                siid04.classList.remove("enterid");
+                void siid04.offsetWidth;        
+                siid04.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid04.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SI05") {
+                SI05.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                siid05.style.visibility = "visible";
+                statussi05.style.color = "#FF3131";
+
+                siid05.classList.remove("enterid");
+                void siid05.offsetWidth;        
+                siid05.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid05.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SI06") {
+                SI06.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                siid06.style.visibility = "visible";
+                statussi06.style.color = "#FF3131";
+
+                siid06.classList.remove("enterid");
+                void siid06.offsetWidth;        
+                siid06.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid06.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SI07") {
+                SI07.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                siid07.style.visibility = "visible";
+                statussi07.style.color = "#FF3131";
+
+                siid07.classList.remove("enterid");
+                void siid07.offsetWidth;        
+                siid07.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid07.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            else if(detectedClass === "SI08") {
+                SI08.className = "retrievedTag";
+                retrieveScanArea.style.visibility = "hidden";
+                
+                siid08.style.visibility = "visible";
+                statussi08.style.color = "#FF3131";
+
+                siid08.classList.remove("enterid");
+                void siid08.offsetWidth;        
+                siid08.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid08.style.visibility = "hidden";
+                    page.style.opacity = 1;
+                }, 2000);
+            }
+            
+        }
+
+
+
+
+        
+        //return 
+        async function returned() {
+
+            page.style.opacity = 0.4;
+            retrieveScanArea.style.visibility = "visible";
+
+    // DELETE previous webcam before adding a new one
+            document.getElementById("webcam-container").innerHTML = "";
+            document.getElementById("label-container").innerHTML = "";
+
+            const modelURL = "./model.json";
+            const metadataURL = "./metadata.json";
+
+            model = await tmImage.load(modelURL, metadataURL);
+            maxPredictions = model.getTotalClasses();
+
+            const flip = true;
+            webcam = new tmImage.Webcam(200, 200, flip);
+            await webcam.setup();
+            await webcam.play();
+            window.requestAnimationFrame(returnloop);
+
+    // ADD new webcam
+            document.getElementById("webcam-container").appendChild(webcam.canvas);
+
+            labelContainer = document.getElementById("label-container");
+            for (let i = 0; i < maxPredictions; i++) {
+                labelContainer.appendChild(document.createElement("div"));
+            }
+        }
+
+
+        async function returnloop() {
+            webcam.update(); // update the webcam frame
+            await returnpredict();
+            window.requestAnimationFrame(returnloop);
+        }
+
+    // run the webcam image through the image model
+        async function returnpredict() {
+            const prediction = await model.predict(webcam.canvas);
+
+            let highestClass = null;
+            let highestProb = 0;
+
+            for (let i = 0; i < maxPredictions; i++) {
+                const prob = prediction[i].probability;
+                const name = prediction[i].className;
+
+                // update labels
+                const classPrediction = name + ": " + prob.toFixed(2);
+                labelContainer.childNodes[i].innerHTML = classPrediction;
+
+        // find highest prediction
+                if (prob > highestProb) {
+                    highestProb = prob;
+                    highestClass = name;
+                }
+            }
+
+    // ---- Action if above threshold ----
+            if (highestProb >= 0.97) {
+                console.log("Detected:", highestClass, "with", highestProb);
+                executeReturnAction(highestClass);
+            }
+        }
+
+        function executeReturnAction(detectedClass) {
+
+            if (lastDetected === detectedClass) return; 
+                lastDetected = detectedClass;
+
+            setTimeout(() => lastDetected = null, 3000);
+   
+            if (detectedClass === "ST01") {
+                ST01.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid01.style.visibility = "visible";
+                statusst01.style.color = "#39FF14";
+                statusst01.textContent = "STATUS : STORED";
+                statusst01.style.color = "#39FF14";
+
+                stid01.classList.remove("enterid");
+                void stid01.offsetWidth;        
+                stid01.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid01.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST02") {
+                ST02.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid02.style.visibility = "visible";
+                statusst02.style.color = "#39FF14";
+                statusst02.textContent = "STATUS : STORED";
+                statusst02.style.color = "#39FF14";
+                
+                stid02.classList.remove("enterid");
+                void stid02.offsetWidth;        
+                stid02.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid02.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST03") {
+                ST03.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid03.style.visibility = "visible";
+                statusst03.style.color = "#39FF14";
+                statusst03.textContent = "STATUS : STORED";
+                statusst03.style.color = "#39FF14";
+                
+                stid03.classList.remove("enterid");
+                void stid03.offsetWidth;        
+                stid03.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid03.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST04") {
+                ST04.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid04.style.visibility = "visible";
+                statusst04.style.color = "#39FF14";
+                statusst04.textContent = "STATUS : STORED";
+                statusst04.style.color = "#39FF14";
+                
+                stid04.classList.remove("enterid");
+                void stid04.offsetWidth;        
+                stid04.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid04.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST05") {
+                ST05.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid05.style.visibility = "visible";
+                statusst05.style.color = "#39FF14";
+                statusst05.textContent = "STATUS : STORED";
+                statusst05.style.color = "#39FF14";
+                
+                stid05.classList.remove("enterid");
+                void stid05.offsetWidth;        
+                stid05.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid05.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST06") {
+                ST06.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid06.style.visibility = "visible";
+                statusst06.style.color = "#39FF14";
+                statusst06.textContent = "STATUS : STORED";
+                statusst06.style.color = "#39FF14";
+                
+                stid06.classList.remove("enterid");
+                void stid06.offsetWidth;        
+                stid06.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid06.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST07") {
+                ST07.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid07.style.visibility = "visible";
+                statusst07.style.color = "#39FF14";
+                statusst07.textContent = "STATUS : STORED";
+                statusst07.style.color = "#39FF14";
+                
+                stid07.classList.remove("enterid");
+                void stid07.offsetWidth;        
+                stid07.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid07.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "ST08") {
+                ST08.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                stid08.style.visibility = "visible";
+                statusst08.style.color = "#39FF14";
+                statusst08.textContent = "STATUS : STORED";
+                statusst08.style.color = "#39FF14";
+                
+                stid08.classList.remove("enterid");
+                void stid08.offsetWidth;        
+                stid08.classList.add("enterid");
+
+                setTimeout(() => {
+                    stid08.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SF01") {
+                SF01.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                sfid01.style.visibility = "visible";
+                statussf01.style.color = "#39FF14";
+                statussf01.textContent = "STATUS : STORED";
+                statussf01.style.color = "#39FF14";
+                
+                sfid01.classList.remove("enterid");
+                void sfid01.offsetWidth;        
+                sfid01.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid01.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SF02") {
+                SF02.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                sfid02.style.visibility = "visible";
+                statussf02.style.color = "#39FF14";
+                statussf02.textContent = "STATUS : STORED";
+                statussf02.style.color = "#39FF14";
+                
+                sfid02.classList.remove("enterid");
+                void sfid02.offsetWidth;        
+                sfid02.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid02.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SF03") {
+                SF03.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                sfid03.style.visibility = "visible";
+                statussf03.style.color = "#39FF14";
+                statussf03.textContent = "STATUS : STORED";
+                statussf03.style.color = "#39FF14";
+                
+                sfid03.classList.remove("enterid");
+                void sfid03.offsetWidth;        
+                sfid03.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid03.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SF04") {
+                SF04.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                sfid04.style.visibility = "visible";
+                statussf04.style.color = "#39FF14";
+                statussf04.textContent = "STATUS : STORED";
+                statussf04.style.color = "#39FF14";
+                
+                sfid04.classList.remove("enterid");
+                void sfid04.offsetWidth;        
+                sfid04.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid04.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SF05") {
+                SF05.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                sfid05.style.visibility = "visible";
+                statussf05.style.color = "#39FF14";
+                statussf05.textContent = "STATUS : STORED";
+                statussf05.style.color = "#39FF14";
+                
+                sfid05.classList.remove("enterid");
+                void sfid05.offsetWidth;        
+                sfid05.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid05.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SF06") {
+                SF06.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                sfid06.style.visibility = "visible";
+                statussf06.style.color = "#39FF14";
+                statussf06.textContent = "STATUS : STORED";
+                statussf06.style.color = "#39FF14";
+                
+                sfid06.classList.remove("enterid");
+                void sfid06.offsetWidth;        
+                sfid06.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid06.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SF07") {
+                SF07.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                sfid07.style.visibility = "visible";
+                statussf07.style.color = "#39FF14";
+                statussf07.textContent = "STATUS : STORED";
+                statussf07.style.color = "#39FF14";
+                
+                sfid07.classList.remove("enterid");
+                void sfid07.offsetWidth;        
+                sfid07.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid07.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SF08") {
+                SF08.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                sfid08.style.visibility = "visible";
+                statussf08.style.color = "#39FF14";
+                statussf08.textContent = "STATUS : STORED";
+                statussf08.style.color = "#39FF14";
+                
+                sfid08.classList.remove("enterid");
+                void sfid08.offsetWidth;        
+                sfid08.classList.add("enterid");
+
+                setTimeout(() => {
+                    sfid08.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SI01") {
+                SI01.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                siid01.style.visibility = "visible";
+                statussi01.style.color = "#39FF14";
+                statussi01.textContent = "STATUS : STORED";
+                statussi01.style.color = "#39FF14";
+                
+                siid01.classList.remove("enterid");
+                void siid01.offsetWidth;        
+                siid01.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid01.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SI02") {
+                SI02.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                siid02.style.visibility = "visible";
+                statussi02.style.color = "#39FF14";
+                statussi02.textContent = "STATUS : STORED";
+                statussi02.style.color = "#39FF14";
+                
+                siid02.classList.remove("enterid");
+                void siid02.offsetWidth;        
+                siid02.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid02.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SI03") {
+                SI03.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                siid03.style.visibility = "visible";
+                statussi03.style.color = "#39FF14";
+                statussi03.textContent = "STATUS : STORED";
+                statussi03.style.color = "#39FF14";
+                
+                siid03.classList.remove("enterid");
+                void siid03.offsetWidth;        
+                siid03.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid03.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SI04") {
+                SI04.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                siid04.style.visibility = "visible";
+                statussi04.style.color = "#39FF14";
+                statussi04.textContent = "STATUS : STORED";
+                statussi04.style.color = "#39FF14";
+                
+                siid04.classList.remove("enterid");
+                void siid04.offsetWidth;        
+                siid04.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid04.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SI05") {
+                SI05.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                siid05.style.visibility = "visible";
+                statussi05.style.color = "#39FF14";
+                statussi05.textContent = "STATUS : STORED";
+                statussi05.style.color = "#39FF14";
+                
+                siid05.classList.remove("enterid");
+                void siid05.offsetWidth;        
+                siid05.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid05.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SI06") {
+                SI06.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                siid06.style.visibility = "visible";
+                statussi06.style.color = "#39FF14";
+                statussi06.textContent = "STATUS : STORED";
+                statussi06.style.color = "#39FF14";
+                
+                siid06.classList.remove("enterid");
+                void siid06.offsetWidth;        
+                siid06.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid06.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SI07") {
+                SI07.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                siid07.style.visibility = "visible";
+                statussi07.style.color = "#39FF14";
+                statussi07.textContent = "STATUS : STORED";
+                statussi07.style.color = "#39FF14";
+                
+                siid07.classList.remove("enterid");
+                void siid07.offsetWidth;        
+                siid07.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid07.style.visibility = "hidden";
+                }, 2000);
+            }
+            else if(detectedClass === "SI08") {
+                SI08.className = "tagBtn";
+                retrieveScanArea.style.visibility = "hidden";
+                page.style.opacity = 1;
+
+                siid08.style.visibility = "visible";
+                statussi08.style.color = "#39FF14";
+                statussi08.textContent = "STATUS : STORED";
+                statussi08.style.color = "#39FF14";
+                
+                siid08.classList.remove("enterid");
+                void siid08.offsetWidth;        
+                siid08.classList.add("enterid");
+
+                setTimeout(() => {
+                    siid08.style.visibility = "hidden";
+                }, 2000);
+            }
+            
+        }
+
+        
+    </script>
+</body>
+</html>

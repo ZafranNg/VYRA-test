@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        #login{
+            background-color: #55cdb5;
+            height: 100vh;
+            width: 50vw;
+            position: absolute;
+            right: 0;
+            border-top-left-radius: 45px;
+            border-bottom-left-radius: 45px;
+            display: flex;
+            justify-content: center;  
+        }
+        #loginNew{
+            background-color: #55cdb5;
+            height: 100vh;
+            width: 100vw;
+            position: absolute;
+            right: 0;
+            border-top-left-radius: 0px;
+            border-bottom-left-radius: 0px;
+            display: flex;
+            justify-content: center;  
+        }
+        #teacherBtn{
+            color: #55cdb5;
+            font-family: "Stack Sans Text", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            font-style: normal;
+            font-size: 2em;
+            padding: 0.5em;
+            padding-left: 2em;
+            padding-right: 2em;
+            background-color: #fff;
+            border: none;
+            border-radius: 1em;
+            position: absolute;
+            justify-content: center;
+            top: 55vh;
+        }
+        #text{
+            color: #fff;
+            font-family: "Stack Sans Text", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            font-style: normal;
+            font-size: 2.3em;
+            position: absolute;
+            top: 25vh;
+        }
+        .loginAnim{
+            animation-name: loginAnim;
+            animation-duration: 600ms;
+            animation-iteration-count: 1;
+            animation-timing-function: ease;
+        }
+        @keyframes loginAnim{
+            0%{
+                width: 50vw;
+                right: 0;
+                border-top-left-radius: 45px;
+                border-bottom-left-radius: 45px;
+            }
+            100%{
+                width: 100vw;
+                right: 0;
+                border-top-left-radius: 0px;
+                border-bottom-left-radius: 0px;
+            }
+        }
+        #loginform{
+            position: absolute;
+            border: 1px solid;
+            width: 40vw;
+            height: 80vh;
+            justify-items: center;
+            top: 10vh;
+            left: 30vw;
+            border: none;
+            background-color: #fff;
+            border-radius: 20px;
+            visibility: hidden;
+        }
+        .loginformAnim{
+            animation-name: loginformAnim;
+            animation-duration: 250ms;
+            animation-iteration-count: 1;
+            animation-timing-function: ease;
+        }
+        @keyframes loginformAnim{
+            0%{
+                opacity: 0;
+                height: 0vh;
+            }
+            100%{
+                opacity: 1;
+                height: 80vh;
+            }
+        }
+        #text2{
+            color: #55cdb5;
+            font-family: "Stack Sans Text", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 550;
+            font-style: normal;
+            font-size: 1.5em;
+        }
+        input{
+            font-family: "Stack Sans Text", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 300;
+            font-style: normal;
+            position: absolute;
+            width: 25vw;
+            outline: none;
+            font-size: 1em;
+            padding: 0.5vh 3vh;
+            line-height: 6vh;
+            border-radius: 10px;
+            border: 2px solid #55cdb5;
+            background: transparent;
+            transition: 0.1s ease;
+            z-index: 1111;
+        }
+        .entryarea{
+            position: absolute;
+            left: 6vw;
+        }
+        .labelline{
+            font-family: "Stack Sans Text", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 300;
+            font-style: normal;
+            position: absolute;
+            font-size: 1em;
+            color: #55cdb5;
+            padding: 1.8vh 0.6vw;
+            margin: 0 0.7vw;
+            background-color: #fff;
+            transition: 0.2s ease;
+            white-space: nowrap;
+        }
+        input:focus,
+        input:valid{
+            color: #55cdb5;
+            border: 4px solid #55cdb5;
+        }
+        input:focus + .labelline,
+        input:valid + .labelline{
+            color: #55cdb5;
+            transform: translate(-0.781vw,-2vh) scale(0.88);
+            z-index: 1111;
+            height: 1.563vh;
+            line-height: 1.563vh;
+        }
+        #loginBtn{
+            color: #55cdb5;
+            font-family: "Stack Sans Text", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 500;
+            font-style: normal;
+            font-size: 1.35em;
+            padding: 0.5em;
+            padding-left: 3em;
+            padding-right: 3em;
+            background-color: #fff;
+            border-radius: 20px;
+            border: 3px solid #55cdb5;
+            position: absolute;
+            justify-content: center;
+            top: 60vh;
+            transition: 300ms;
+            left: 13vw;
+        }
+        #loginBtn:hover{
+            background-color: #55cdb5;
+            color: #fff;
+        }
+        #frontlogo{
+            scale: 0.55;
+            position: relative;
+            left: -52vw;
+        }
+        #whitepetal1{
+            scale: 0.05;
+            position: absolute;
+            left: -53vw;
+            top: -14vh;
+        }
+        #whitepetal2{
+            scale: 0.05;
+            position: absolute;
+            right: -56vw;
+            top: -14vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="">
+        <div id="logo">
+
+        </div>
+        <div id="login">
+            <p id="text">Who’s signing in today?</p>
+            <button id="teacherBtn">I'm a teacher</button>
+
+            <img id="frontlogo" src="frontlogo.png" alt="">
+            <img id="whitepetal1" src="whitepetal.png" alt="">
+            <img id="whitepetal2" src="whitepetal.png" alt="">
+        </div>
+
+        <div id="loginform">
+            <br><br><br><br>
+            <p id="text2">Please enter your details.</p><br><br>
+            <div class="entryarea">
+                <input type="text" id="username" required>
+                <div class="labelline">Enter your username</div>
+            </div>
+            <br><br><br><br><br>
+            <div class="entryarea">
+                <input type="password" id="password" required>
+                <div class="labelline">Enter your password</div>
+            </div>
+            <br><br><br>
+            <button id="loginBtn">LOG IN</button>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script>
+        const logincanvas = document.getElementById("login");
+
+        const teacherBtn = document.getElementById("teacherBtn");
+        const text = document.getElementById("text");
+
+        const loginform = document.getElementById("loginform");
+
+        const frontlogo = document.getElementById("frontlogo");
+        const whitepetal1 = document.getElementById("whitepetal1");
+        const whitepetal2 = document.getElementById("whitepetal2");
+
+
+        teacherBtn.onclick = function(){
+            logincanvas.classList.remove("loginAnim");
+            void logincanvas.offsetWidth;        
+            logincanvas.classList.add("loginAnim");
+
+            logincanvas.id = "loginNew";
+
+            text.style.visibility = "hidden";
+            teacherBtn.style.visibility = "hidden";
+            frontlogo.style.visibility = "hidden";
+            whitepetal1.style.visibility = "hidden";
+            whitepetal2.style.visibility = "hidden";
+
+            setTimeout(() => {
+                loginform.style.visibility = "visible";
+                loginform.classList.remove("loginformAnim");
+                void loginform.offsetWidth;        
+                loginform.classList.add("loginformAnim");
+            }, 400);
+        }
+
+        const loginBtn = document.getElementById("loginBtn");
+        
+        loginBtn.onclick = function(){
+            const firstTeacherName = "farahhusna";
+            const firstTeacherPassword = 123456;
+
+            let inputName = document.getElementById("username").value;
+            let inputPassword = document.getElementById("password").value;
+
+            let name = document.getElementById("username");
+            let password = document.getElementById("password");
+    
+            inputPassword = Number(inputPassword);
+            if(inputName.toLowerCase() == firstTeacherName && inputPassword == firstTeacherPassword){
+                window.location.href = "homepage.html";
+            }
+            else{
+                window.alert("Invalid username or password. Please try again.");
+                name.value = "";
+                password.value = "";
+            }
+        }
+
+         
+    </script>
+</body>
+</html>
